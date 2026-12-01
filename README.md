@@ -38,7 +38,7 @@ See [Scoring Scope and Roadmap](docs/scoring-scope-and-roadmap.md) and [Advertis
 
 ## System capabilities
 
-- Knowledge Brain: grounded policy and documentation retrieval.
+- Knowledge Brain: grounded policy and documentation retrieval. Implemented locally in `src/adjudge/retrieval.py` (chunk → embed → FAISS index → retrieve → cross-encoder rerank) with a measured golden-set evaluation; see [Knowledge Brain Retrieval](docs/retrieval.md).
 - Metric Evidence Brain: source-versioned, freshness-controlled measurements.
 - Operations Forensics Brain: event timelines, lineage, blast radius, and evidence-ranked hypotheses.
 - Remediation Planner Brain: human-approved plans with risk, rollback, ownership, and measurable success criteria.
