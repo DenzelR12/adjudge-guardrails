@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">AdJudge Guardrails overview</title>
+  <desc id="desc">Sources go to retrieval, verification, and routing. Routing ends in auto-approve, auto-reject, or human review. Local retrieval recall at 5 is 0.871 with vector search and 1.000 after rerank.</desc>
+  <rect width="1600" height="900" fill="#0f1419"/>
+  <text x="64" y="78" fill="#c4a574" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" letter-spacing="2.4" font-weight="600">ADJUDGE GUARDRAILS</text>
+  <text x="64" y="146" fill="#f4f1ea" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="650">AI review that fails closed</text>
+  <text x="64" y="190" fill="#c9c3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24">Grounded retrieval, freshness checks, and routing that sends stale, unverifiable, or high-risk judgments to a person.</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="64" y="230" width="330" height="168" rx="16" fill="#1b232c" stroke="#31404d"/>
+    <text x="86" y="274" fill="#f4f1ea" font-size="22" font-weight="650">Sources</text>
+    <text x="86" y="310" fill="#c9c3b8" font-size="18">Ad creative judgments, policy docs,</text>
+    <text x="86" y="336" fill="#c9c3b8" font-size="18">and metric snapshots, each with</text>
+    <text x="86" y="362" fill="#c9c3b8" font-size="18">provenance.</text>
+
+    <text x="408" y="322" fill="#c4a574" font-size="32">→</text>
+
+    <rect x="444" y="230" width="330" height="168" rx="16" fill="#1b232c" stroke="#31404d"/>
+    <text x="466" y="274" fill="#f4f1ea" font-size="22" font-weight="650">Retrieve</text>
+    <text x="466" y="310" fill="#c9c3b8" font-size="18">Chunk, embed, FAISS search,</text>
+    <text x="466" y="336" fill="#c9c3b8" font-size="18">then optional cross-encoder</text>
+    <text x="466" y="362" fill="#c9c3b8" font-size="18">rerank.</text>
+
+    <text x="788" y="322" fill="#c4a574" font-size="32">→</text>
+
+    <rect x="824" y="230" width="330" height="168" rx="16" fill="#1b232c" stroke="#31404d"/>
+    <text x="846" y="274" fill="#f4f1ea" font-size="22" font-weight="650">Verify</text>
+    <text x="846" y="310" fill="#c9c3b8" font-size="18">Recompute the metric. Mark it</text>
+    <text x="846" y="336" fill="#c9c3b8" font-size="18">verified, stale, or unverifiable.</text>
+
+    <text x="1168" y="322" fill="#c4a574" font-size="32">→</text>
+
+    <rect x="1204" y="230" width="332" height="168" rx="16" fill="#1b232c" stroke="#31404d"/>
+    <text x="1226" y="274" fill="#f4f1ea" font-size="22" font-weight="650">Route</text>
+    <text x="1226" y="310" fill="#c9c3b8" font-size="18">Policy decides whether the</text>
+    <text x="1226" y="336" fill="#c9c3b8" font-size="18">judgment can ship or needs</text>
+    <text x="1226" y="362" fill="#c9c3b8" font-size="18">review.</text>
+
+    <rect x="64" y="420" width="470" height="120" rx="16" fill="#173328" stroke="#2f6b4f"/>
+    <text x="86" y="464" fill="#f4f1ea" font-size="22" font-weight="650">Auto-approve</text>
+    <text x="86" y="498" fill="#d5e6dc" font-size="18">Low-risk positive assessment, and only</text>
+    <text x="86" y="524" fill="#d5e6dc" font-size="18">when the metric is verified.</text>
+
+    <rect x="556" y="420" width="470" height="120" rx="16" fill="#3a1f22" stroke="#8a4548"/>
+    <text x="578" y="464" fill="#f4f1ea" font-size="22" font-weight="650">Auto-reject</text>
+    <text x="578" y="498" fill="#ead6d6" font-size="18">Low-risk negative assessment, under</text>
+    <text x="578" y="524" fill="#ead6d6" font-size="18">the same verified-metric rule.</text>
+
+    <rect x="1048" y="420" width="488" height="120" rx="16" fill="#2c2618" stroke="#a6843d"/>
+    <text x="1070" y="464" fill="#f4f1ea" font-size="22" font-weight="650">Human review</text>
+    <text x="1070" y="498" fill="#e6dcc4" font-size="18">Stale or unverifiable claims, high</text>
+    <text x="1070" y="524" fill="#e6dcc4" font-size="18">disagreement risk, low confidence, or borderline cases.</text>
+
+    <rect x="64" y="590" width="860" height="250" rx="16" fill="#1b232c" stroke="#31404d"/>
+    <text x="88" y="636" fill="#c4a574" font-size="16" letter-spacing="1.4" font-weight="600">RETRIEVAL, MEASURED LOCALLY ON 31 QUESTIONS</text>
+    <text x="88" y="710" fill="#f4f1ea" font-size="42" font-weight="650">0.871</text>
+    <text x="88" y="744" fill="#c9c3b8" font-size="17">Recall@5, vector only</text>
+    <text x="300" y="710" fill="#f4f1ea" font-size="42" font-weight="650">1.000</text>
+    <text x="300" y="744" fill="#c9c3b8" font-size="17">Recall@5, after rerank</text>
+    <text x="88" y="796" fill="#a9a296" font-size="16">Small documentation corpus. Not a production benchmark.</text>
+
+    <rect x="948" y="590" width="588" height="250" rx="16" fill="#1b232c" stroke="#31404d"/>
+    <text x="972" y="636" fill="#c4a574" font-size="16" letter-spacing="1.4" font-weight="600">REVIEW RULE</text>
+    <text x="972" y="690" fill="#f4f1ea" font-size="22">A metric is publishable only when its</text>
+    <text x="972" y="722" fill="#f4f1ea" font-size="22">source, definition, recomputation, and</text>
+    <text x="972" y="754" fill="#f4f1ea" font-size="22">freshness checks are verified.</text>
+    <text x="972" y="786" fill="#f4f1ea" font-size="22">Otherwise it goes to human review.</text>
+  </g>
+</svg>

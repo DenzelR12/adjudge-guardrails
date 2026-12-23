@@ -1,6 +1,6 @@
 # AdJudge Guardrails
 
-![AdJudge Guardrails overview: sources, retrieval, verification, and routing to auto-approve, auto-reject, or human review](docs/images/adjudge-overview.png)
+![AdJudge Guardrails overview: sources, retrieval, verification, and routing to auto-approve, auto-reject, or human review](docs/images/adjudge-overview.svg)
 
 ## Retrieval results
 
@@ -20,7 +20,6 @@ python -m pip install -e ".[retrieval]"
 python scripts/run_retrieval_eval.py --write-results
 ```
 
-![AdJudge Guardrails dashboard with synthetic demo metrics marked unverifiable](docs/images/dashboard.png)
 
 
 An enterprise reference implementation for auditing, governing, and operationalizing AI-assisted creative-quality review. AdJudge measures human–LLM disagreement, detects systematic positivity bias, enforces evidence and freshness controls, routes high-risk judgments to humans, and supports tenant-safe analytics, incident forensics, remediation planning, and advertiser- and campaign-grounded review context.
