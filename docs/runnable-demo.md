@@ -4,7 +4,7 @@ This demo uses only synthetic local records. It demonstrates tenant-scoped UX, d
 
 ```bash
 python -m pip install -e ".[dev]"
-pip install streamlit fastapi uvicorn
+python -m pip install -e ".[dashboard]"
 streamlit run dashboard/streamlit_app.py
 ```
 

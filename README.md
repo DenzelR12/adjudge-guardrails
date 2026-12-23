@@ -1,5 +1,28 @@
 # AdJudge Guardrails
 
+![AdJudge Guardrails overview: sources, retrieval, verification, and routing to auto-approve, auto-reject, or human review](docs/images/adjudge-overview.png)
+
+## Retrieval results
+
+The Knowledge Brain retrieves grounded policy and documentation context. On a golden set of 31 questions over this repository's own documentation, measured locally on 2026-12-01:
+
+| Configuration | Recall@5 | Hits |
+|---|---|---|
+| Vector retrieval only | 0.871 | 27/31 |
+| Vector + cross-encoder rerank | 1.000 | 31/31 |
+
+Recall@5 means the gold source document appears among the top 5 retrieved chunks. These are locally measured results on a small documentation corpus, not production metrics. Details are in [eval/RESULTS.md](eval/RESULTS.md) and [Knowledge Brain Retrieval](docs/retrieval.md).
+
+To reproduce the retrieval evaluation:
+
+```bash
+python -m pip install -e ".[retrieval]"
+python scripts/run_retrieval_eval.py --write-results
+```
+
+![AdJudge Guardrails dashboard with synthetic demo metrics marked unverifiable](docs/images/dashboard.png)
+
+
 An enterprise reference implementation for auditing, governing, and operationalizing AI-assisted creative-quality review. AdJudge measures human–LLM disagreement, detects systematic positivity bias, enforces evidence and freshness controls, routes high-risk judgments to humans, and supports tenant-safe analytics, incident forensics, remediation planning, and advertiser- and campaign-grounded review context.
 
 ## Problem
@@ -78,6 +101,20 @@ make test
 make freshness
 make verify
 make report
+```
+
+Retrieval evaluation, which needs the optional retrieval dependencies:
+
+```bash
+python -m pip install -e ".[retrieval]"
+python scripts/run_retrieval_eval.py --write-results
+```
+
+Dashboard, which needs the optional dashboard dependency:
+
+```bash
+python -m pip install -e ".[dashboard]"
+streamlit run dashboard/streamlit_app.py
 ```
 
 On Windows PowerShell, activate the virtual environment with `.venv\Scripts\Activate.ps1`.
