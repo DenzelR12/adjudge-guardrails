@@ -34,3 +34,10 @@ def test_high_disagreement_risk_requires_human_review():
 def test_low_risk_good_ad_can_be_approved():
     decision = route_ad("good", 0.90, 0.10, "verified")
     assert decision.route == "auto_approve"
+
+
+def test_aged_unverifiable_metric_stays_unverifiable():
+    now = datetime.now(timezone.utc)
+    record = metric(now - timedelta(hours=25), "unverifiable")
+    assert effective_status(record, now) == "unverifiable"
+    assert not may_state_as_current(record, now)

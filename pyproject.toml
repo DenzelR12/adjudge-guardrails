@@ -12,6 +12,7 @@ dependencies = ["pydantic>=2.7", "PyYAML>=6.0"]
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 retrieval = ["sentence-transformers>=3.0", "faiss-cpu>=1.8"]
+dashboard = ["streamlit>=1.30"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

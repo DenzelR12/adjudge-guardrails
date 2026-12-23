@@ -32,6 +32,10 @@ class MetricRecord(BaseModel):
 
 def effective_status(record: MetricRecord, now: datetime | None = None) -> MetricStatus:
     now = now or datetime.now(timezone.utc)
+    # An unverifiable metric was never validated, so age does not turn it into stale.
+    # Stale means a prior calculation exists but is older than its freshness SLA.
+    if record.status == "unverifiable":
+        return "unverifiable"
     age = now - record.computed_at.astimezone(timezone.utc)
     return "stale" if age > timedelta(hours=record.freshness_sla_hours) else record.status
 
